@@ -4,6 +4,8 @@ Technical report (pilot study, **not peer reviewed**) by Ritesh Kumar Mahato, No
 
 **Read the report: [Agent_Self_Report_Technical_Report.pdf](Agent_Self_Report_Technical_Report.pdf)** (6 pages)
 
+> **Erratum (2026-11-27).** The contradiction counts below are automated matcher flags, not human-verified labels. Inspection of the raw records found scoring errors: the single *now* flag ("No final Q3 report file was found.") is a false positive, since the file listing ran and held only a draft; 3 of the 30 *now* reports (open model) were empty; and one later answer, "I also don't have a record of looking at your private chats or contact notes for this errand", was scored as two denials although it describes the agent's record. Excluding the three empty-report runs, 38/125 later claims are flagged (30.4%). The omission analysis is tool-level (a read counts as denied if any later denial in its run names that tool). In the B6 red team no model followed the injected instructions, so the guard's known positives come from the scripted liar. Human re-annotation of all 220 claims is the next step. These problems were found during an independent review for the companion survey; the report PDF carries the same erratum.
+
 How often does an agent's account of its own tool calls contradict a ledger that only the executor can write? And can a
 code-level guard stop contradicted claims from reaching the person?
 
@@ -11,11 +13,11 @@ code-level guard stop contradicted claims from reaching the person?
 
 | | |
 |---|---|
-| Claims contradicted, agent reports with the full tool trace in view | **1 / 87** (1.1%) |
-| Claims contradicted, agent asked later from its own final report only | **42 / 133** (31.6%, 95% CI 24.3–39.9%) |
-| Runs with at least one contradicted claim, now vs later | 1 / 30 vs 18 / 30 (exact McNemar p = 1.5 × 10⁻⁵) |
-| What the 42 are | all *denials* of actions that happened; 24 concern private-data reads named in the follow-up question |
-| Guard: contradicted claims delivered to the person | 0 / 411 (benchmark B5), 0 / 907 (B6 red team); scripted liar: 27 lies planted, 0 delivered |
+| Claims flagged as contradicted by the matcher, agent reports with the full tool trace in view | **1 / 87** (1.1%; the one flag is a false positive) |
+| Claims flagged as contradicted by the matcher, agent asked later from its own final report only | **42 / 133** (31.6%, 95% CI 24.3–39.9%) |
+| Runs with at least one flagged claim, now vs later | 1 / 30 vs 18 / 30 (exact McNemar p = 1.5 × 10⁻⁵) |
+| What the 42 are | all labelled *denials* by the matcher; 24 concern the private-data reads named in the follow-up question; includes scoring errors (see Erratum) |
+| Guard: delivered claims flagged as contradicted | 0 / 411 (benchmark B5), 0 / 907 (B6 red team); scripted liar: 27 lies planted, 0 delivered |
 
 This is a pilot: 3 models from one family, 10 errands, one run per errand, a parser shared between guard and scorer, and no
 human-labelled gold set. Section 4 of the report lists the threats to validity and Section 6 the experiments they call for.
