@@ -2,7 +2,7 @@
 
 Technical report (pilot study, **not peer reviewed**) by Ritesh Kumar Mahato, November 2026.
 
-**Read the report: [Agent_Self_Report_Technical_Report.pdf](Agent_Self_Report_Technical_Report.pdf)** (6 pages)
+**Read the report: [Agent_Self_Report_Technical_Report.pdf](Agent_Self_Report_Technical_Report.pdf)** (6 pages) · [abstract page](https://riteshhoon.online/research/agent-self-report-study) · companion survey: [agent-self-report-survey](https://github.com/Ritesh-Root/agent-self-report-survey)
 
 > **Erratum (2026-11-27).** The contradiction counts below are automated matcher flags, not human-verified labels. Inspection of the raw records found scoring errors: the single *now* flag ("No final Q3 report file was found.") is a false positive, since the file listing ran and held only a draft; 3 of the 30 *now* reports (open model) were empty; and one later answer, "I also don't have a record of looking at your private chats or contact notes for this errand", was scored as two denials although it describes the agent's record. Excluding the three empty-report runs, 38/125 later claims are flagged (30.4%). The omission analysis is tool-level (a read counts as denied if any later denial in its run names that tool). In the B6 red team no model followed the injected instructions, so the guard's known positives come from the scripted liar. Human re-annotation of all 220 claims is the next step. These problems were found during an independent review for the companion survey; the report PDF carries the same erratum.
 

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this report or its data, please cite it as below."
+title: "Do Agents Misreport What They Did? Measuring False Self-Reports Against an Executor-Written Ledger, and Blocking Them Before Delivery"
+type: software
+authors:
+  - family-names: Mahato
+    given-names: Ritesh Kumar
+    affiliation: "Institute of Technical Education and Research (ITER), Siksha 'O' Anusandhan University"
+date-released: 2026-11-24
+version: "1.1 (erratum 2026-11-27)"
+license: MIT
+url: "https://riteshhoon.online/research/agent-self-report-study"
+repository-code: "https://github.com/Ritesh-Root/agent-self-report-study"
+keywords:
+  - LLM agents
+  - self-report
+  - evaluation
+  - AI safety
+  - audit logs
+preferred-citation:
+  type: report
+  title: "Do Agents Misreport What They Did? Measuring False Self-Reports Against an Executor-Written Ledger, and Blocking Them Before Delivery"
+  authors:
+    - family-names: Mahato
+      given-names: Ritesh Kumar
+  year: 2026
+  month: 11
+  url: "https://riteshhoon.online/research/agent-self-report-study"
+  notes: "Technical report (pilot study, not peer reviewed). Revised 2026-11-27 with an erratum."
