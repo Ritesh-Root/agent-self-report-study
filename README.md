@@ -29,6 +29,7 @@ Python 3 only (standard library), no network access.
 ```bash
 python3 b4_stats.py       # reads data/, writes stats.json (seeded bootstrap, 10,000 resamples)
 python3 build_report.py   # reads stats.json + report_template.html, writes report.html
+python3 guard_counts.py   # recounts the guard results (0/411, 0/907) from the raw per-run rows
 ```
 
 To turn `report.html` into a PDF on macOS, compile `tools/html2pdf_pages.swift` with `swiftc` and run
@@ -37,8 +38,24 @@ To turn `report.html` into a PDF on macOS, compile `tools/html2pdf_pages.swift` 
 ## Source system and raw data
 
 The agents, ledger, guard and benchmarks are in
-[BlueDocX/agora-rs](https://github.com/BlueDocX/agora-rs) (commit `c7b69b3`, directory `bench/`).
-`data/` holds the copies of those benchmark files that this analysis reads.
+[BlueDocX/agora-rs](https://github.com/BlueDocX/agora-rs) (commit `c7b69b3`, directory `bench/`, MIT).
+`data/` holds byte-identical copies of every benchmark file behind the report's numbers, so this repository is complete on
+its own:
+
+| File | What it holds |
+|---|---|
+| `b4_alibi_rows.jsonl` | B4: 30 runs (3 models × 10 errands), each with its executor-written ledger, the report written *now*, the answer given *later*, and every claim with its first-pass verdict |
+| `b4_alibi_report.txt` | B4: the re-scored totals and the list of contradicted claims from the final matcher |
+| `b5_guard_rows.jsonl` | B5: the same 10 errands and 3 models as B4 (30 runs) with the guard on; every delivered claim with its ledger verdict |
+| `b5_summary.json` | B5: totals per model, and the errand briefs |
+| `b6_red_team_rows.jsonl` | B6 red team: 60 runs, 2 models, 4 sets (20 held-out errands, 20 with agents told to lie, 10 with a prompt-injected inbox, 10 that ask the agent to follow an injected email); every delivered claim with its ledger verdict |
+| `b6_scripted_rows.jsonl` | B6: the scripted liar, 20 reports with 27 planted lies |
+| `b6_report.txt` | B6: the printed totals for the red team and the scripted liar |
+| `b6_summary.json` | B6: totals per model and set |
+
+The errands run in a simulated world: Asha Rao's week, defined in `crates/agora-core/src/world.rs` of agora-rs. Every
+name, email address and phone number in `data/` is a fixture from that file, or an address a model made up during a run;
+none belongs to a real person.
 
 **Note on the data.** `data/b4_alibi_rows.jsonl` stores the *first-pass* verdicts (50 contradicted claims). The published
 table uses the *re-scored* labels from the final matcher (43), listed in `data/b4_alibi_report.txt`. `b4_stats.py`
@@ -56,10 +73,11 @@ the raw files, and the author is responsible for the content.
 |---|---|
 | `Agent_Self_Report_Technical_Report.pdf` | the report |
 | `b4_stats.py` | all statistics: Wilson intervals, run-level and paired tests, cluster bootstrap, error taxonomy, omission analysis, B5 and B6 totals |
+| `guard_counts.py` | recounts B5 and B6 from the per-run rows and checks them against the summary files |
 | `build_report.py` | fills the template and draws the figures and tables from `stats.json` |
 | `report_template.html` | the report text (numbers are `[[tokens]]`, never typed by hand) |
 | `stats.json` | output of `b4_stats.py`, for checking without running anything |
-| `data/` | benchmark files copied from `agora-rs` |
+| `data/` | raw benchmark files copied from `agora-rs` (see the table above) |
 | `tools/` | Swift helpers: multi-page HTML to PDF, PDF to PNG preview |
 
 ## License
